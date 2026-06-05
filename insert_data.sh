@@ -16,12 +16,17 @@ do
   if [[ -z $TEAM_ID ]]; then
     $($PSQL "INSERT INTO teams(name) VALUES('$WINNER')")
   fi
+  WINNER_ID=$($PSQL "SELECT team_id FROM teams WHERE name='$WINNER'")
 
   # Insert opponent if not exists
   TEAM_ID=$($PSQL "SELECT team_id FROM teams WHERE name='$OPPONENT'")
   if [[ -z $TEAM_ID ]]; then
     $($PSQL "INSERT INTO teams(name) VALUES('$OPPONENT')")
   fi
+  OPPONENT_ID=$($PSQL "SELECT team_id FROM teams WHERE name='$OPPONENT'")
+  # Insert values in games table
+  $PSQL "INSERT INTO games(year,round,winner_goals,opponent_goals,winner_id,opponent_id) VALUES($YEAR,'$ROUND',$WINNER_GOALS,$OPPONENT_GOALS,$WINNER_ID,$OPPONENT_ID)"
+  
 
 done
 # Do not change code above this line. Use the PSQL variable above to query your database.
